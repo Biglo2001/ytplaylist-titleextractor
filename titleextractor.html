@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Extract title Attributes</title>
+  <style>
+    textarea {
+      width: 100%;
+      height: 180px;
+      margin: 8px 0;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <h3>Paste HTML</h3>
+  <textarea id="input" placeholder="Paste HTML here..."></textarea>
+
+  <button onclick="extractTitles()">Extract titles</button>
+
+  <h3>Output</h3>
+  <textarea id="output" readonly></textarea>
+
+  <script>
+    function extractTitles() {
+      const html = document.getElementById("input").value;
+      const documentNode = new DOMParser().parseFromString(html, "text/html");
+
+      const titles = [...documentNode.querySelectorAll("[title]")]
+        .map(element => `title="${element.getAttribute("title")}"`);
+
+      document.getElementById("output").value = titles.join("\n");
+    }
+  </script>
+</body>
+</html>
