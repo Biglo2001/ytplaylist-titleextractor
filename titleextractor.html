@@ -57,6 +57,10 @@
         const title = extractedTitles[i] || "";
         const producer = extractedTitles[i + 1] || "";
 
+        // Skip pairs where both title and producer are empty
+        if (title.trim() === "" && producer.trim() === "") {
+          continue;
+        }
         lines.push(`"${title}" by "${producer}"`);
       }
 
