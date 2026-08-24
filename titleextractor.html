@@ -2,13 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Extract title Attributes</title>
+  <title>Extract and Format Titles</title>
   <style>
     textarea {
       width: 100%;
-      height: 180px;
+      height: 160px;
       margin: 8px 0;
       box-sizing: border-box;
+    }
+
+    button {
+      margin: 4px 4px 4px 0;
+      padding: 8px 12px;
     }
   </style>
 </head>
@@ -18,18 +23,44 @@
 
   <button onclick="extractTitles()">Extract titles</button>
 
-  <h3>Output</h3>
+  <h3>Extracted titles</h3>
   <textarea id="output" readonly></textarea>
 
+  <button onclick="formatTitles()">Convert to title/producer format</button>
+
+  <h3>Formatted output</h3>
+  <textarea id="formatted" readonly></textarea>
+
   <script>
+    let extractedTitles = [];
+
     function extractTitles() {
       const html = document.getElementById("input").value;
-      const documentNode = new DOMParser().parseFromString(html, "text/html");
+      const parsedHTML = new DOMParser()
+        .parseFromString(html, "text/html");
 
-      const titles = [...documentNode.querySelectorAll("[title]")]
-        .map(element => `title="${element.getAttribute("title")}"`);
+      extractedTitles = [...parsedHTML.querySelectorAll("[title]")]
+        .map(element => element.getAttribute("title"));
 
-      document.getElementById("output").value = titles.join("\n");
+      document.getElementById("output").value =
+        extractedTitles
+          .map(title => `title="${title}"`)
+          .join("\n");
+
+      document.getElementById("formatted").value = "";
+    }
+
+    function formatTitles() {
+      const lines = [];
+
+      for (let i = 0; i < extractedTitles.length; i += 2) {
+        const title = extractedTitles[i] || "";
+        const producer = extractedTitles[i + 1] || "";
+
+        lines.push(`"${title}" by "${producer}"`);
+      }
+
+      document.getElementById("formatted").value = lines.join("\n");
     }
   </script>
 </body>
